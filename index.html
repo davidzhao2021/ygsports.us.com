@@ -417,6 +417,7 @@
                 cursor = end;
             });
             html += '<div class="tier-line tier-total"><span>总价 Total（' + totalTubes + '桶 / ' + totalTubes + ' tube' + (totalTubes === 1 ? '' : 's') + '）</span><span class="price">' + money(total) + '</span></div>';
+            html += '<div class="tier-line"><span>均价 Avg per tube</span><span>' + money(Math.round(total / totalTubes)) + '</span></div>';
             if (total < list) html += '<div class="tier-line tier-hot"><span>比原价省 You save</span><span>' + money(list - total) + '（原价 List ' + money(list) + '）</span></div>';
             result.innerHTML = warn + html;
             result.style.display = "";
