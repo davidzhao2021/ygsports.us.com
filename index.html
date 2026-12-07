@@ -247,6 +247,25 @@
             background: #fff;
             box-sizing: border-box;
         }
+        /* 手机端：型号和桶数放同一行，桶数框只留三位数宽度 */
+        @media (max-width: 600px) {
+            .tier-controls {
+                flex-wrap: nowrap;
+                gap: 10px;
+            }
+            .tier-controls label {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+            .tier-controls label.tier-qty {
+                flex: 0 0 84px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+            .tier-controls select {
+                min-width: 0;
+            }
+        }
         .tier-result {
             background: #fff;
             border: 1px solid #d0e3ff;
@@ -317,7 +336,7 @@
                     <option value="NCS PRO Victor" data-price="2300" data-profit="836">NCS PRO Victor — $23/桶 / tube</option>
                 </select>
             </label>
-            <label>桶数 Tubes
+            <label class="tier-qty">桶数 Tubes
                 <input id="tierQty1" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
@@ -327,7 +346,7 @@
                     <option value="">— 不混搭 No mixing —</option>
                 </select>
             </label>
-            <label>桶数 Tubes
+            <label class="tier-qty">桶数 Tubes
                 <input id="tierQty2" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
@@ -337,7 +356,7 @@
                     <option value="">— 不混搭 No mixing —</option>
                 </select>
             </label>
-            <label>桶数 Tubes
+            <label class="tier-qty">桶数 Tubes
                 <input id="tierQty3" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
@@ -435,13 +454,6 @@
         calc();
     })();
     </script>
-    <p>• 黑航空 Aeroplane EG1130: $36.50</p>
-    <p>• 翎美 LingMei-F1 = 90Pro: $34</p>
-    <p>• 尤尼克斯 Yonex: AS50:$44 / AS40:$41 / AS30:$38 / AS05:$32</p>
-    <p>• 亚狮龙 RSL: U:$37 / S:$36 / C:$33 / 3:$26 / 5:$23</p>
-    <p>• 金利 JL-(S/A/C）：$34/32/27</p>
-    <p>• 维克多 Victor: Master1:$38 / Champ1:$29 / Golden1:$26/ NCS MAX:$27/ NCS PRO:$23</p>
-    <p>• 超牌 ChaoPai-(红超/紫超)：$36/32</p>
     <h2 id="stringing">拉线 Stringing</h2>
     <p> • BG65($26)<br>
         • BG65TI($27)<br>
@@ -451,7 +463,7 @@
         $18 if you provide your own string. Free replacement of damaged grommets. Racket ready for pickup in 1-2 week.</p>
 
     <h2 id="rackets">球拍 Rackets</h2>
-    <p style="text-align: center;">二手拍均为正品</p>
+    <p style="text-align: center;">均为正品，假一赔十。</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/rackets1201.png" alt="Rackets2" style="max-width:100%;">
     <h2 id="shoes">球鞋 Shoes</h2>
     <p>需预订。<br>
