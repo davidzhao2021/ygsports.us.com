@@ -234,12 +234,18 @@
             font-weight: bold;
             font-size: 14px;
             color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+        /* 标签文字与输入框之间留 6px；输入框 margin-top:auto 沉底，各行平行对齐 */
+        .tier-controls .tier-label-text {
+            margin-bottom: 6px;
         }
         .tier-controls select,
         .tier-controls input {
             display: block;
             width:100%;
-            margin-top: 6px;
+            margin-top: auto;
             padding: 10px;
             font-size: 16px;
             border: 1px solid #b9d2f2;
@@ -310,7 +316,7 @@
         <p class="tier-rule">第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。<span class="tier-hot">拼单更划算。</span><br>
         First 3 tubes list price, tubes 4–10 at 5% off, tubes 11+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. <span class="tier-hot">Group orders save more.</span></p>
         <div class="tier-controls">
-            <label>型号 1 Model 1
+            <label><span class="tier-label-text">型号 1 Model 1</span>
                 <select id="tierModel1">
                     <option value="" selected>— 请选择型号 Select a model —</option>
                     <option value="AS05 Yonex" data-price="3200" data-profit="1136">AS05 Yonex — $32/桶 / tube</option>
@@ -336,27 +342,27 @@
                     <option value="NCS PRO Victor" data-price="2300" data-profit="836">NCS PRO Victor — $23/桶 / tube</option>
                 </select>
             </label>
-            <label class="tier-qty">桶数 Tubes
+            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
                 <input id="tierQty1" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
         <div class="tier-controls">
-            <label>型号 2 Model 2（Mixed order, leave blank if not mixing）
+            <label><span class="tier-label-text">型号 2 Model 2（Mixed order, leave blank if not mixing）</span>
                 <select id="tierModel2">
                     <option value="">— 不混搭 No mixing —</option>
                 </select>
             </label>
-            <label class="tier-qty">桶数 Tubes
+            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
                 <input id="tierQty2" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
         <div class="tier-controls">
-            <label>型号 3 Model 3（Mixed order, leave blank if not mixing）
+            <label><span class="tier-label-text">型号 3 Model 3（Mixed order, leave blank if not mixing）</span>
                 <select id="tierModel3">
                     <option value="">— 不混搭 No mixing —</option>
                 </select>
             </label>
-            <label class="tier-qty">桶数 Tubes
+            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
                 <input id="tierQty3" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
