@@ -354,11 +354,52 @@
             color: #d32f2f;
             font-weight: 700;
         }
+
+        /* ===== 视觉升级 2026-12-29 ===== */
+        .hero { background: linear-gradient(150deg, #33333b 0%, #43434d 55%, #55555f 100%); border: 1px solid #6a6a75; border-radius: 18px; padding: 30px 18px 20px; margin: 6px 0 14px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+        .hero h1 { font-size: 44px; letter-spacing: 2px; margin: 0 0 16px; background: linear-gradient(180deg, #f6e27a 0%, #d4af37 55%, #aa8a2e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-sub { color: #bcd8ff; font-size: 15px; margin: 6px 0 16px; }
+        .hero .member-banner { margin: 0; }
+        .nav { position: sticky; top: 8px; z-index: 900; box-shadow: 0 4px 16px rgba(0,60,130,.18); }
+        .nav a.active { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; }
+        h2 { border-top: none; position: relative; padding-bottom: 10px; }
+        h2::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 64px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #aa8a2e, #f6e27a); }
+        .shoe-track { padding: 14px 4px 16px; scroll-padding-left: 4px; }
+        .shoe-card { border-radius: 16px; box-shadow: 0 4px 14px rgba(0,40,90,.13); transition: transform .25s ease, box-shadow .25s ease; transform: scale(.97); }
+        .shoe-card.center { transform: scale(1.02); box-shadow: 0 10px 26px rgba(0,60,130,.28); }
+        .shoe-card img { cursor: zoom-in; }
+        #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        #lightbox.open { display: flex; }
+        #lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 12px; margin: 0; }
+        #lightbox .lb-close { position: absolute; top: 16px; right: 20px; color: #fff; font-size: 34px; background: none; border: none; cursor: pointer; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #26313f; color: #eef3f9; }
+            h2 { color: #9cc8ff; }
+            .nav { background: #314154; border-color: #46586e; }
+            .shoe-card { background: #33445a; border-color: #46586e; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+            .shoe-tab { background: #33445a; border-color: #46586e; color: #9cc8ff; }
+            .shoe-tab.active { background: #0066cc; color: #fff; }
+            .tier-calc { background: #314154 !important; border-color: #46586e !important; }
+            select, input[type="number"] { background: #26313f; color: #eef3f9; border-color: #46586e; }
+            .tier-rule, .tier-calc, .shoe-size { color: #d7e3f2; }
+            body, p, h3, label, .shoe-name, .tier-label-text, .tier-result, .carousel-count { color: #eef3f9; }
+            a { color: #9cc8ff; }
+            .shoe-member { color: #ff8a80; }
+            .price { color: #ff8a80; }
+        }
     </style>
 </head>
 <body>
     <button id="langToggle" type="button">EN</button>
-    <h1>YG Sports</h1>
+    <div class="hero">
+        <h1>YG Sports</h1>
+    <div class="member-banner">
+        <div class="member-title" data-zh="🎉 2027 会员制正式开启 🎉" data-en="🎉 2027 Membership Is Here 🎉">🎉 2027 会员制正式开启 🎉</div>
+        <div data-zh="年费 $99/年，会员专享：" data-en="$99/year, members get:">年费 $99/年，会员专享：</div>
+        <div data-zh="🏸 全场羽毛球 9 折" data-en="🏸 10% off all shuttlecocks">🏸 全场羽毛球 9 折</div>
+        <div data-zh="👟 全场球鞋 9 折" data-en="👟 10% off all shoes">👟 全场球鞋 9 折</div>
+    </div>
+    </div>
     <!-- 导航栏 -->
     <div class="nav">
         <a href="#shuttlecock" data-zh="羽毛球" data-en="Shuttlecock">羽毛球</a>
@@ -367,13 +408,6 @@
         <a href="#shoes" data-zh="球鞋" data-en="Shoes">球鞋</a>
         <a href="#socks" data-zh="袜子/鞋垫" data-en="Socks/Insoles">袜子/鞋垫</a>
         <a href="#grips" data-zh="手胶/周边" data-en="Grips/Others">手胶/周边</a>
-    </div>
-    <div class="member-banner">
-        <div class="member-title" data-zh="🎉 2027 会员制正式开启 🎉" data-en="🎉 2027 Membership Is Here 🎉">🎉 2027 会员制正式开启 🎉</div>
-        <div data-zh="年费 $99/年，会员专享：" data-en="$99/year, members get:">年费 $99/年，会员专享：</div>
-        <div data-zh="🏸 全场羽毛球 9 折" data-en="🏸 10% off all shuttlecocks">🏸 全场羽毛球 9 折</div>
-        <div data-zh="👟 全场球鞋 9 折" data-en="👟 10% off all shoes">👟 全场球鞋 9 折</div>
-        <div class="member-math" data-zh="算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。" data-en="Do the math: 4 tubes a month saves $130–170 a year on shuttlecocks alone — the membership pays for itself, and shoes save even more.">算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。</div>
     </div>
     <h2 id="shuttlecock" data-zh="羽毛球" data-en="Shuttlecock">羽毛球</h2>
     <!-- ===== 阶梯价计算器：选型号、填桶数，自动算总价 ===== -->
@@ -617,7 +651,8 @@
                     card.innerHTML =
                         '<img src="' + shoe.img + '" alt="' + shoe.name + '" loading="lazy">' +
                         '<div class="shoe-info">' +
-                        '<div class="shoe-name"><span data-zh="' + shoe.name + '" data-en="' + nameEn + '">' + shoe.name + '</span> <s>$' + shoe.price + '</s> <span class="shoe-member" data-zh="会员 ' + memberText + '" data-en="Member ' + memberText + '">会员 ' + memberText + '</span></div>' +
+                        '<div class="shoe-name"><span data-zh="' + shoe.name + '" data-en="' + nameEn + '">' + shoe.name + '</span> <s>$' + shoe.price + '</s></div>' +
+                        '<div class="shoe-member" data-zh="会员 ' + memberText + '" data-en="Member ' + memberText + '">会员 ' + memberText + '</div>' +
                         '</div>';
                     track.appendChild(card);
                 });
@@ -814,6 +849,61 @@
             apply(saved === "en" ? "en" : "zh");
             btn.addEventListener("click", function () {
                 apply(window.__ygLang === "en" ? "zh" : "en");
+            });
+        })();
+    </script>
+
+    <div id="lightbox"><button class="lb-close" type="button" aria-label="Close">&times;</button><img alt=""></div>
+    <script>
+        // ===== 视觉升级：导航高亮 / 卡片吸附放大 / 大图弹窗 =====
+        (function () {
+            // 导航滚动高亮
+            var links = document.querySelectorAll(".nav a");
+            var map = {};
+            links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+            var spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        links.forEach(function (a) { a.classList.remove("active"); });
+                        if (map[e.target.id]) map[e.target.id].classList.add("active");
+                    }
+                });
+            }, { rootMargin: "-30% 0px -60% 0px" });
+            Object.keys(map).forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) spy.observe(el);
+            });
+            // 卡片滑到中间微微放大
+            function markCenter(track) {
+                var mid = track.scrollLeft + track.clientWidth / 2;
+                var best = null, bestDist = 1e9;
+                track.querySelectorAll(".shoe-card").forEach(function (c) {
+                    var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
+                    if (d < bestDist) { bestDist = d; best = c; }
+                });
+                track.querySelectorAll(".shoe-card").forEach(function (c) {
+                    c.classList.toggle("center", c === best);
+                });
+            }
+            document.querySelectorAll(".shoe-track").forEach(function (track) {
+                var ticking = false;
+                track.addEventListener("scroll", function () {
+                    if (!ticking) { ticking = true; requestAnimationFrame(function () { markCenter(track); ticking = false; }); }
+                }, { passive: true });
+                markCenter(track);
+                new MutationObserver(function () { markCenter(track); }).observe(track, { childList: true });
+            });
+            // 点卡片图片看大图
+            var lb = document.getElementById("lightbox");
+            var lbImg = lb.querySelector("img");
+            document.addEventListener("click", function (e) {
+                if (e.target.matches(".shoe-card img")) {
+                    lbImg.src = e.target.src;
+                    lb.classList.add("open");
+                } else if (e.target === lb || e.target.classList.contains("lb-close")) {
+                    lb.classList.remove("open");
+                    lbImg.src = "";
+                }
             });
         })();
     </script>
