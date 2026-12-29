@@ -234,6 +234,20 @@
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0,0,0,0.25);
         }
+        /* ===== 球鞋卡片 ===== */
+        .shoe-tabs { display: flex; gap: 8px; margin: 12px 0 10px; flex-wrap: wrap; }
+        .shoe-tab { background: #fff; border: 1px solid #b9d2f2; color: #0066cc; border-radius: 999px; padding: 7px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .shoe-tab.active { background: #0066cc; color: #fff; }
+        .shoe-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px; margin-bottom: 20px; }
+        .shoe-card { flex: 0 0 72%; max-width: 320px; scroll-snap-align: start; background: #fff; border: 1px solid #d0e3ff; border-radius: 12px; overflow: hidden; }
+        @media (min-width: 700px) { .shoe-card { flex-basis: 31%; } }
+        .shoe-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #f5f5f5; }
+        .shoe-info { padding: 10px 12px 12px; }
+        .shoe-name { font-weight: 700; font-size: 16px; }
+        .shoe-tag { display: inline-block; background: #d32f2f; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+        .shoe-size { color: #666; font-size: 13px; margin: 2px 0; }
+        .shoe-price s { color: #999; }
+        .shoe-member { color: #d32f2f; font-weight: 800; font-size: 18px; margin-left: 6px; }
         /* ===== 阶梯价计算器 ===== */
         .tier-calc {
             background: #f5f9ff;
@@ -360,7 +374,7 @@
         <div data-zh="年费 $99/年，会员专享：" data-en="$99/year, members get:">年费 $99/年，会员专享：</div>
         <div data-zh="🏸 全场羽毛球 9 折" data-en="🏸 10% off all shuttlecocks">🏸 全场羽毛球 9 折</div>
         <div data-zh="👟 全场球鞋 9 折" data-en="👟 10% off all shoes">👟 全场球鞋 9 折</div>
-        <div class="member-math" data-zh="算笔账：假如每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。" data-en="Do the math: If 4 tubes a month saves $130–170 a year on shuttlecocks alone — the membership pays for itself, and shoes save even more.">算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。</div>
+        <div class="member-math" data-zh="算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。" data-en="Do the math: 4 tubes a month saves $130–170 a year on shuttlecocks alone — the membership pays for itself, and shoes save even more.">算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。</div>
     </div>
     <h2 id="shuttlecock" data-zh="羽毛球" data-en="Shuttlecock">羽毛球</h2>
     <!-- ===== 阶梯价计算器：选型号、填桶数，自动算总价 ===== -->
@@ -534,51 +548,11 @@
     <p data-zh="需预订。" data-en="Pre-order is required.">需预订。</p>
     <p class="tier-hot" data-zh="会员所有鞋9折" data-en="Members: all shoes 10% off">会员所有鞋9折</p>
 
-    <h3>LiNing</h3>
-    <div class="carousel-wrap" data-carousel>
-        <div class="carousel-head"><span class="carousel-count">1 / 5</span></div>
-        <div class="shoe-carousel">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_feiying.jpg" alt="LiNing">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_df2.jpg" alt="LiNing">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_%231.jpg" alt="LiNing">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_tdfx2pro.jpg" alt="LiNing">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_tdfx3pro.jpg" alt="LiNing">
-        </div>
-        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
-        <div class="carousel-dots"></div>
-    </div>
-    <h3>Victor</h3>
-    <div class="carousel-wrap" data-carousel>
-        <div class="carousel-head"><span class="carousel-count">1 / 6</span></div>
-        <div class="shoe-carousel">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_1.jpg" alt="Victor">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_2.jpg" alt="Victor">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_3.jpg" alt="Victor">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_4_5.jpg" alt="Victor">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_6_7.jpg" alt="Victor">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_8.jpg" alt="Victor">
-        </div>
-        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
-        <div class="carousel-dots"></div>
-    </div>
 
-    <h3>Yonex</h3>
-    <div class="carousel-wrap" data-carousel>
-        <div class="carousel-head"><span class="carousel-count">1 / 2</span></div>
-        <div class="shoe-carousel">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_1.jpg" alt="Yonex">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_5.jpg" alt="Yonex">
-
-        </div>
-        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
-        <div class="carousel-dots"></div>
-    </div>
+    <div class="shoe-tabs" id="shoeTabs"></div>
+    <div class="shoe-track" id="shoeTrack"></div>
 
 
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/mashu.jpg" alt="" style="max-width:100%;">
     <h2 id="socks" data-zh="袜子" data-en="Socks">袜子</h2>
     <p data-zh="3双$20，男女尺码都有" data-en="3 pairs for $20, men's and women's sizes">3双$20，男女尺码都有</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/socks111.jpg" alt="socks111" style="max-width:100%;">
@@ -610,6 +584,74 @@
         <div class="carousel-dots"></div>
     </div>
 
+    <script>
+        // ===== 球鞋数据：改价只改 price，会员价自动9折；换照片只换 img 链接 =====
+        var SHOES = {
+            "Yonex": [
+                { name: "65Z4", price: 125, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_z4.png" },
+                { name: "88 Dial 3 (88D3)", price: 130, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_88d3.png" },
+                { name: "65Z3", price: 115, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_z3.png" },
+                { name: "65Z4 VA 安赛龙", price: 130, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_z4va_axelsen.png" },
+                { name: "65Z4 VA 藏青", price: 130, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_z4va_navy.png" },
+                { name: "65Z4 VA 金色", price: 140, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_z4va_gold.png" },
+                { name: "GT1 鸳鸯色", price: 150, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_gt1.png" },
+                { name: "英菲尼迪 Infinity", price: 155, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/yy_infinity.png" }
+            ],
+            "李宁 LiNing": [
+                { name: "飞鹰", price: 70, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_feiying.jpg" },
+                { name: "刀锋SE2", price: 105, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_daofengse2.jpg" },
+                { name: "贴地飞行2代", price: 160, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_tiedi2.jpg" },
+                { name: "刀锋2pro", price: 160, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_daofeng2pro.jpg" },
+                { name: "影速 SE", price: 165, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_yingsu_se.jpg" },
+                { name: "贴地飞行3代", price: 180, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/ln_tiedi3.jpg" }
+            ],
+            "Victor": [
+                { name: "P8500CLS", price: 85, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_p8500cls.jpg" },
+                { name: "C60", price: 90, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_c60.jpg" },
+                { name: "P9200NTD", price: 110, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_p9200ntd.jpg" },
+                { name: "A690", price: 115, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_a690.jpg" },
+                { name: "9200CHP", price: 135, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_9200chp.jpg" },
+                { name: "A970 NitroLite", price: 150, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_a970nl.jpg" },
+                { name: "A970 CHP", price: 150, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_a970chp.jpg" },
+                { name: "P9200cX", price: 175, img: "https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/vic_p9200cx.jpg" }
+            ]
+        };
+        (function () {
+            var tabs = document.getElementById("shoeTabs");
+            var track = document.getElementById("shoeTrack");
+            if (!tabs || !track) return;
+            function render(brand) {
+                track.innerHTML = "";
+                track.scrollLeft = 0;
+                SHOES[brand].forEach(function (shoe) {
+                    var member = shoe.price * 0.9;
+                    var memberText = "$" + (member % 1 === 0 ? member.toFixed(0) : member.toFixed(2));
+                    var card = document.createElement("div");
+                    card.className = "shoe-card";
+                    card.innerHTML =
+                        '<img src="' + shoe.img + '" alt="' + shoe.name + '" loading="lazy">' +
+                        '<div class="shoe-info">' +
+                        '<div class="shoe-name">' + shoe.name + '</div>' +
+                        '<div class="shoe-price"><s>$' + shoe.price + '</s><span class="shoe-member">会员 ' + memberText + '</span></div>' +
+                        '</div>';
+                    track.appendChild(card);
+                });
+                tabs.querySelectorAll(".shoe-tab").forEach(function (t) {
+                    t.classList.toggle("active", t.getAttribute("data-brand") === brand);
+                });
+            }
+            Object.keys(SHOES).forEach(function (brand) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "shoe-tab";
+                b.textContent = brand;
+                b.setAttribute("data-brand", brand);
+                b.addEventListener("click", function () { render(brand); });
+                tabs.appendChild(b);
+            });
+            render("Yonex");
+        })();
+    </script>
     <!-- 一键回顶按钮 -->
     <button id="backToTop" title="回到顶部">↑</button>
     <script>
