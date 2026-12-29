@@ -205,6 +205,35 @@
                 font-size: 25px;
             }
         }
+        /* ===== 会员横幅 + 中英文切换 ===== */
+        .member-banner {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff9800;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0 4px;
+            text-align: center;
+            color: #4e2600;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        .member-banner .member-title { font-size: 21px; font-weight: 800; color: #d32f2f; }
+        .member-banner .member-math { font-size: 15px; color: #6d4c00; }
+        #langToggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 1000;
+            background: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
         /* ===== 阶梯价计算器 ===== */
         .tier-calc {
             background: #f5f9ff;
@@ -352,28 +381,35 @@
     </style>
 </head>
 <body>
+    <button id="langToggle" type="button">EN</button>
     <h1>YG Sports</h1>
     <!-- 导航栏 -->
     <div class="nav">
-        <a href="#shuttlecock">羽毛球 Shuttlecock</a>
-        <a href="#stringing">拉线 Stringing</a>
-        <a href="#rackets">球拍 Rackets</a>
-        <a href="#shoes">球鞋 Shoes</a>
-        <a href="#socks">袜子 Socks</a>
-        <a href="#grips">手胶 Grips</a>
-        <a href="#others">周边 Others</a>
+        <a href="#shuttlecock" data-zh="羽毛球" data-en="Shuttlecock">羽毛球</a>
+        <a href="#stringing" data-zh="拉线" data-en="Stringing">拉线</a>
+        <a href="#rackets" data-zh="球拍" data-en="Rackets">球拍</a>
+        <a href="#shoes" data-zh="球鞋" data-en="Shoes">球鞋</a>
+        <a href="#socks" data-zh="袜子" data-en="Socks">袜子</a>
+        <a href="#grips" data-zh="手胶" data-en="Grips">手胶</a>
+        <a href="#others" data-zh="周边" data-en="Others">周边</a>
     </div>
-    <h2 id="shuttlecock">羽毛球 Shuttlecock</h2>
+    <div class="member-banner">
+        <div class="member-title" data-zh="🎉 2027 会员制正式开启 🎉" data-en="🎉 2027 Membership Is Here 🎉">🎉 2027 会员制正式开启 🎉</div>
+        <div data-zh="年费 $99/年，会员专享：" data-en="$99/year, members get:">年费 $99/年，会员专享：</div>
+        <div data-zh="🏸 全场羽毛球 9 折" data-en="🏸 10% off all shuttlecocks">🏸 全场羽毛球 9 折</div>
+        <div data-zh="👟 全场球鞋 9 折" data-en="👟 10% off all shoes">👟 全场球鞋 9 折</div>
+        <div class="member-math" data-zh="算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。" data-en="Do the math: 4 tubes a month saves $130–170 a year on shuttlecocks alone — the membership pays for itself, and shoes save even more.">算笔账：每月买 4 桶球，一年光球就省 $130–170，年费早就回本了，买鞋再省一笔。</div>
+    </div>
+    <h2 id="shuttlecock" data-zh="羽毛球" data-en="Shuttlecock">羽毛球</h2>
     <!-- ===== 阶梯价计算器：选型号、填桶数，自动算总价 ===== -->
     <div class="tier-calc" id="tierCalc">
-        <h3>阶梯价计算器 Tier Price Calculator</h3>
-        <p class="tier-rule">第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。<span class="tier-hot">拼单更划算。</span><br>
-        First 3 tubes list price, tubes 4–10 at 5% off, tubes 11+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. <span class="tier-hot">Group orders save more.</span></p>
-        <label class="tier-member"><input type="checkbox" id="tierMember"> 会员价 Member price（全场球9折 All shuttlecocks 10% off）</label>
+        <h3 data-zh="阶梯价计算器" data-en="Tier Price Calculator">阶梯价计算器</h3>
+        <p class="tier-rule" data-zh="第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算。" data-en="First 3 tubes list price, tubes 4–10 at 5% off, tubes 11+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. Group orders save more.">第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算。</p>
+        <label class="tier-member"><input type="checkbox" id="tierMember"> <span data-zh="会员价（全场球9折）" data-en="Member price (10% off all shuttlecocks)">会员价（全场球9折）</span></label>
         <div class="tier-controls">
-            <label><span class="tier-label-text">型号 1 Model 1</span>
+            <label><span class="tier-label-text" data-zh="型号 1" data-en="Model 1">型号 1</span>
                 <select id="tierModel1">
-                    <option value="" selected>— 请选择型号 Select a model —</option>
+                    <option value="" selected data-zh="— 请选择型号 —" data-en="— Select a model —">— 请选择型号 —</option>
                     <option value="AS05 Yonex" data-price="3200" data-profit="888">AS05 Yonex — $32/桶 / tube</option>
                     <option value="AS30 Yonex" data-price="3800" data-profit="1159">AS30 Yonex — $38/桶 / tube</option>
                     <option value="AS40 Yonex" data-price="4100" data-profit="1235">AS40 Yonex — $41/桶 / tube</option>
@@ -397,34 +433,34 @@
                     <option value="NCS PRO Victor" data-price="2300" data-profit="840">NCS PRO Victor — $23/桶 / tube</option>
                 </select>
             </label>
-            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
+            <label class="tier-qty"><span class="tier-label-text" data-zh="桶数" data-en="Tubes">桶数</span>
                 <input id="tierQty1" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
         <div class="tier-controls">
-            <label><span class="tier-label-text">型号 2 Model 2（Mixed order, leave blank if not mixing）</span>
+            <label><span class="tier-label-text" data-zh="型号 2（混搭时选，不混搭留空）" data-en="Model 2 (mixed order, leave blank if not mixing)">型号 2（混搭时选，不混搭留空）</span>
                 <select id="tierModel2">
-                    <option value="">— 不混搭 No mixing —</option>
+                    <option value="" data-zh="— 不混搭 —" data-en="— No mixing —">— 不混搭 —</option>
                 </select>
             </label>
-            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
+            <label class="tier-qty"><span class="tier-label-text" data-zh="桶数" data-en="Tubes">桶数</span>
                 <input id="tierQty2" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
         <div class="tier-controls">
-            <label><span class="tier-label-text">型号 3 Model 3（Mixed order, leave blank if not mixing）</span>
+            <label><span class="tier-label-text" data-zh="型号 3（混搭时选，不混搭留空）" data-en="Model 3 (mixed order, leave blank if not mixing)">型号 3（混搭时选，不混搭留空）</span>
                 <select id="tierModel3">
-                    <option value="">— 不混搭 No mixing —</option>
+                    <option value="" data-zh="— 不混搭 —" data-en="— No mixing —">— 不混搭 —</option>
                 </select>
             </label>
-            <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
+            <label class="tier-qty"><span class="tier-label-text" data-zh="桶数" data-en="Tubes">桶数</span>
                 <input id="tierQty3" type="number" min="1" max="999" step="1" value="" placeholder="0" inputmode="numeric">
             </label>
         </div>
         <div class="tier-result" id="tierResult"></div>
         <!-- ===== 方案A演示：付款区（占位符，换成你自己的账号） ===== -->
         <div class="tier-pay" id="tierPay" style="display: none;">
-            <p class="tier-pay-title">付款 Pay <span class="tier-pay-note">请备注型号和桶数</span></p>
+            <p class="tier-pay-title"><span data-zh="付款" data-en="Pay">付款</span> <span class="tier-pay-note" data-zh="请备注型号和桶数" data-en="Please note model and quantity">请备注型号和桶数</span></p>
             <a class="tier-pay-btn paypal" id="payPalLink" href="#" target="_blank" rel="noopener">PayPal 付款</a>
             <a class="tier-pay-btn venmo" id="payVenmoLink" href="#" target="_blank" rel="noopener">Venmo 付款</a>
             <p class="tier-pay-zelle" id="payZelleText">Zelle：你的邮箱或手机号</p>
@@ -545,23 +581,19 @@
         calc();
     })();
     </script>
-    <h2 id="stringing">拉线 Stringing</h2>
+    <h2 id="stringing" data-zh="拉线" data-en="Stringing">拉线</h2>
     <p> • BG65($26)<br>
         • BG65TI($27)<br>
         • BG66U / BG80($28)<br>
         • BG80P / EX63 / AB($30)</p>
-    <p>自备球线收费 18 美元。免费更换损坏的护线管。球拍可在 1-2 周内取回。<br>
-        $18 if you provide your own string. Free replacement of damaged grommets. Racket ready for pickup in 1-2 week.</p>
+    <p data-zh="自备球线收费 18 美元。免费更换损坏的护线管。球拍可在 1-2 周内取回。" data-en="$18 if you provide your own string. Free replacement of damaged grommets. Racket ready for pickup in 1-2 weeks.">自备球线收费 18 美元。免费更换损坏的护线管。球拍可在 1-2 周内取回。</p>
 
-    <h2 id="rackets">球拍 Rackets</h2>
-    <p style="text-align: center;">均为正品，假一赔十。</p>
+    <h2 id="rackets" data-zh="球拍" data-en="Rackets">球拍</h2>
+    <p style="text-align: center;" data-zh="均为正品，假一赔十。" data-en="100% authentic, guaranteed.">均为正品，假一赔十。</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/rackets1201.png" alt="Rackets2" style="max-width:100%;">
-    <h2 id="shoes">球鞋 Shoes</h2>
-    <p>需预订。<br>
-    Pre-order is required;
-    </p>
-    <p class="tier-hot">会员所有鞋9折<br>
-    Members: all shoes 10% off</p>
+    <h2 id="shoes" data-zh="球鞋" data-en="Shoes">球鞋</h2>
+    <p data-zh="需预订。" data-en="Pre-order is required.">需预订。</p>
+    <p class="tier-hot" data-zh="会员所有鞋9折" data-en="Members: all shoes 10% off">会员所有鞋9折</p>
 
     <h3>LiNing</h3>
     <div class="carousel-wrap" data-carousel>
@@ -608,16 +640,13 @@
 
 
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/mashu.jpg" alt="" style="max-width:100%;">
-    <h2 id="socks">袜子 Socks</h2>
-    <p>3双$20,男女尺码都有；3 pairs for $20, man/woman size.
-    </p>
+    <h2 id="socks" data-zh="袜子" data-en="Socks">袜子</h2>
+    <p data-zh="3双$20，男女尺码都有" data-en="3 pairs for $20, men's and women's sizes">3双$20，男女尺码都有</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/socks111.jpg" alt="socks111" style="max-width:100%;">
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygsports.us.com/main/xiedian.png" alt="socks111" style="max-width:100%;">
 
-    <h2 id="grips">手胶 Grips</h2>
-    <p>一套10个, Set of 10: <br>
-        渐变薄手胶$10/Color change thin grip<br>
-        单色厚手胶$20</p>
+    <h2 id="grips" data-zh="手胶" data-en="Grips">手胶</h2>
+    <p data-zh="一套10个：渐变薄手胶$10，单色厚手胶$20" data-en="Set of 10: color-change thin grip $10, solid thick grip $20">一套10个：渐变薄手胶$10，单色厚手胶$20</p>
     <div class="carousel-wrap" data-carousel>
         <div class="carousel-head"><span class="carousel-count">1 / 2</span></div>
         <div class="shoe-carousel">
@@ -628,9 +657,8 @@
         <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
         <div class="carousel-dots"></div>
     </div>
-    <h2 id="others">周边 Others</h2>
-    <p>Each small item is $10 if no price in the picture.<br>
-    The shoe deodorizing spray works very well!</p>
+    <h2 id="others" data-zh="周边" data-en="Others">周边</h2>
+    <p data-zh="图片没标价的小件一律 $10。鞋子除臭喷雾特别好用！" data-en="Each small item is $10 if no price in the picture. The shoe deodorizing spray works very well!">图片没标价的小件一律 $10。鞋子除臭喷雾特别好用！</p>
     <div class="carousel-wrap" data-carousel>
         <div class="carousel-head"><span class="carousel-count">1 / 3</span></div>
         <div class="shoe-carousel">
@@ -791,6 +819,30 @@
         if (backBtn) backBtn.addEventListener("click", function() {
             ygTrack("back_to_top_click", {});
         });
+    </script>
+    <script>
+        // ===== 中英文切换 =====
+        (function () {
+            var btn = document.getElementById("langToggle");
+            function apply(lang) {
+                document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+                document.querySelectorAll("[data-zh]").forEach(function (el) {
+                    el.textContent = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-zh");
+                });
+                btn.textContent = lang === "en" ? "中文" : "EN";
+                try { localStorage.setItem("yg-lang", lang); } catch (e) {}
+                window.__ygLang = lang;
+                // 触发计算器重算，让结果区语言同步
+                var m = document.getElementById("tierModel1");
+                if (m) m.dispatchEvent(new Event("change"));
+            }
+            var saved = "zh";
+            try { saved = localStorage.getItem("yg-lang") || "zh"; } catch (e) {}
+            apply(saved === "en" ? "en" : "zh");
+            btn.addEventListener("click", function () {
+                apply(window.__ygLang === "en" ? "zh" : "en");
+            });
+        })();
     </script>
 </body>
 </html>
