@@ -272,6 +272,22 @@
                 min-width: 0;
             }
         }
+        .tier-member {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #d32f2f;
+            margin: 0 0 12px;
+            cursor: pointer;
+        }
+        .tier-member input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
         .tier-result {
             background: #fff;
             border: 1px solid #d0e3ff;
@@ -295,6 +311,44 @@
             color: #d32f2f;
             font-weight: 700;
         }
+        /* ===== 方案A演示：付款区 ===== */
+        .tier-pay {
+            background: #fff;
+            border: 1px solid #d0e3ff;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-top: 12px;
+        }
+        .tier-pay-title {
+            margin: 0 0 10px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        .tier-pay-note {
+            font-weight: normal;
+            font-size: 13px;
+            color: #666;
+        }
+        .tier-pay-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .tier-pay-btn.paypal { background: #ffc439; color: #003087; }
+        .tier-pay-btn.venmo { background: #008cff; color: #fff; }
+        .tier-pay-zelle {
+            margin: 0;
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+        }
     </style>
 </head>
 <body>
@@ -315,31 +369,32 @@
         <h3>阶梯价计算器 Tier Price Calculator</h3>
         <p class="tier-rule">第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。<span class="tier-hot">拼单更划算。</span><br>
         First 3 tubes list price, tubes 4–10 at 5% off, tubes 11+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. <span class="tier-hot">Group orders save more.</span></p>
+        <label class="tier-member"><input type="checkbox" id="tierMember"> 会员价 Member price（全场球9折 All shuttlecocks 10% off）</label>
         <div class="tier-controls">
             <label><span class="tier-label-text">型号 1 Model 1</span>
                 <select id="tierModel1">
                     <option value="" selected>— 请选择型号 Select a model —</option>
-                    <option value="AS05 Yonex" data-price="3200" data-profit="1136">AS05 Yonex — $32/桶 / tube</option>
-                    <option value="AS30 Yonex" data-price="3800" data-profit="1031">AS30 Yonex — $38/桶 / tube</option>
-                    <option value="AS40 Yonex" data-price="4100" data-profit="1226">AS40 Yonex — $41/桶 / tube</option>
-                    <option value="AS50 Yonex" data-price="4400" data-profit="1002">AS50 Yonex — $44/桶 / tube</option>
-                    <option value="黑航空 Aeroplane EG1130" data-price="3650" data-profit="776">黑航空 Aeroplane EG1130 — $36.50/桶 / tube</option>
-                    <option value="红超 ChaoPai" data-price="3600" data-profit="1251">红超 ChaoPai — $36/桶 / tube</option>
-                    <option value="紫超 ChaoPai" data-price="3200" data-profit="851">紫超 ChaoPai — $32/桶 / tube</option>
-                    <option value="金利 JL-S" data-price="3400" data-profit="950">金利 JL-S — $34/桶 / tube</option>
-                    <option value="金利 JL-A" data-price="3200" data-profit="750">金利 JL-A — $32/桶 / tube</option>
-                    <option value="金利 JL-C" data-price="2700" data-profit="801">金利 JL-C — $27/桶 / tube</option>
-                    <option value="翎美 90Pro/F1" data-price="3400" data-profit="586">翎美 90Pro/F1 — $34/桶 / tube</option>
-                    <option value="亚狮龙 RSL-3" data-price="2600" data-profit="701">亚狮龙 RSL-3 — $26/桶 / tube</option>
-                    <option value="亚狮龙 RSL-5" data-price="2300" data-profit="701">亚狮龙 RSL-5 — $23/桶 / tube</option>
-                    <option value="亚狮龙 RSL-C" data-price="3300" data-profit="876">亚狮龙 RSL-C — $33/桶 / tube</option>
-                    <option value="亚狮龙 RSL-S" data-price="3600" data-profit="1101">亚狮龙 RSL-S — $36/桶 / tube</option>
-                    <option value="亚狮龙 RSL-U" data-price="3700" data-profit="826">亚狮龙 RSL-U — $37/桶 / tube</option>
+                    <option value="AS05 Yonex" data-price="3200" data-profit="888">AS05 Yonex — $32/桶 / tube</option>
+                    <option value="AS30 Yonex" data-price="3800" data-profit="1159">AS30 Yonex — $38/桶 / tube</option>
+                    <option value="AS40 Yonex" data-price="4100" data-profit="1235">AS40 Yonex — $41/桶 / tube</option>
+                    <option value="AS50 Yonex" data-price="4400" data-profit="1161">AS50 Yonex — $44/桶 / tube</option>
+                    <option value="黑航空 Aeroplane EG1130" data-price="3700" data-profit="715">黑航空 Aeroplane EG1130 — $37/桶 / tube</option>
+                    <option value="红超 ChaoPai" data-price="3600" data-profit="735">红超 ChaoPai — $36/桶 / tube</option>
+                    <option value="紫超 ChaoPai" data-price="3200" data-profit="469">紫超 ChaoPai — $32/桶 / tube</option>
+                    <option value="金利 JL-S" data-price="3400" data-profit="834">金利 JL-S — $34/桶 / tube</option>
+                    <option value="金利 JL-A" data-price="3200" data-profit="858">金利 JL-A — $32/桶 / tube</option>
+                    <option value="金利 JL-C" data-price="2500" data-profit="756">金利 JL-C — $25/桶 / tube</option>
+                    <option value="翎美 90Pro/F1" data-price="3400" data-profit="594">翎美 90Pro/F1 — $34/桶 / tube</option>
+                    <option value="亚狮龙 RSL-3" data-price="2700" data-profit="537">亚狮龙 RSL-3 — $27/桶 / tube</option>
+                    <option value="亚狮龙 RSL-5" data-price="2500" data-profit="412">亚狮龙 RSL-5 — $25/桶 / tube</option>
+                    <option value="亚狮龙 RSL-C" data-price="3300" data-profit="494">亚狮龙 RSL-C — $33/桶 / tube</option>
+                    <option value="亚狮龙 RSL-S" data-price="3600" data-profit="1034">亚狮龙 RSL-S — $36/桶 / tube</option>
+                    <option value="亚狮龙 RSL-U" data-price="3700" data-profit="1059">亚狮龙 RSL-U — $37/桶 / tube</option>
                     <option value="大师1 Victor" data-price="3800" data-profit="1031">大师1 Victor — $38/桶 / tube</option>
-                    <option value="比赛1 Victor" data-price="2900" data-profit="1001">比赛1 Victor — $29/桶 / tube</option>
-                    <option value="黄金一 Victor" data-price="2600" data-profit="926">黄金一 Victor — $26/桶 / tube</option>
-                    <option value="NCS MAX Victor" data-price="2700" data-profit="936">NCS MAX Victor — $27/桶 / tube</option>
-                    <option value="NCS PRO Victor" data-price="2300" data-profit="836">NCS PRO Victor — $23/桶 / tube</option>
+                    <option value="比赛1 Victor" data-price="2900" data-profit="722">比赛1 Victor — $29/桶 / tube</option>
+                    <option value="黄金一 Victor" data-price="2600" data-profit="811">黄金一 Victor — $26/桶 / tube</option>
+                    <option value="NCS MAX Victor" data-price="2700" data-profit="941">NCS MAX Victor — $27/桶 / tube</option>
+                    <option value="NCS PRO Victor" data-price="2300" data-profit="840">NCS PRO Victor — $23/桶 / tube</option>
                 </select>
             </label>
             <label class="tier-qty"><span class="tier-label-text">桶数 Tubes</span>
@@ -367,6 +422,13 @@
             </label>
         </div>
         <div class="tier-result" id="tierResult"></div>
+        <!-- ===== 方案A演示：付款区（占位符，换成你自己的账号） ===== -->
+        <div class="tier-pay" id="tierPay" style="display: none;">
+            <p class="tier-pay-title">付款 Pay <span class="tier-pay-note">请备注型号和桶数</span></p>
+            <a class="tier-pay-btn paypal" id="payPalLink" href="#" target="_blank" rel="noopener">PayPal 付款</a>
+            <a class="tier-pay-btn venmo" id="payVenmoLink" href="#" target="_blank" rel="noopener">Venmo 付款</a>
+            <p class="tier-pay-zelle" id="payZelleText">Zelle：你的邮箱或手机号</p>
+        </div>
     </div>
     <script>
     (function () {
@@ -379,6 +441,17 @@
         var model3 = document.getElementById("tierModel3");
         var qty3 = document.getElementById("tierQty3");
         var result = document.getElementById("tierResult");
+        var member = document.getElementById("tierMember");
+        // ===== 方案A演示：收款账号（占位符，换成你自己的） =====
+        var PAYPAL_ME_USER = "YourName";   // PayPal.Me 用户名，如 DavidZhao
+        var VENMO_USER = "YourName";       // Venmo 用户名
+        var ZELLE_CONTACT = "你的邮箱或手机号"; // Zelle 收款邮箱或手机号
+        var payBox = document.getElementById("tierPay");
+        var payPalLink = document.getElementById("payPalLink");
+        var payVenmoLink = document.getElementById("payVenmoLink");
+        var payZelleText = document.getElementById("payZelleText");
+        if (payVenmoLink) payVenmoLink.href = "https://venmo.com/" + VENMO_USER;
+        if (payZelleText) payZelleText.textContent = "Zelle：" + ZELLE_CONTACT;
         var tracked = false;
         // 型号2、3的选项与型号1完全一致（按品牌名排），前面留一个“不混搭”；型号1开头的“请选择型号”不复制过去
         for (var i = 0; i < model1.options.length; i++) {
@@ -419,6 +492,7 @@
             if (!rows.length) {
                 result.innerHTML = "";
                 result.style.display = "none";
+                payBox.style.display = "none";
                 return;
             }
             // 贵的先算：按售价从高到低排，9折那档落在便宜的球上，你让得最少
@@ -428,7 +502,13 @@
             if ((r2 && r2.missingQty) || (r3 && r3.missingQty)) warn = "<p>有型号没填桶数，只算了填了桶数的型号。<br>Some models have no quantity entered — only models with a quantity were calculated.</p>";
             var cursor = 0;
             var bands = [[0, 3, 100, "原价 List price"], [3, 10, 95, "9.5折 5% off"], [10, Infinity, 90, "9折 10% off"]];
-            rows.forEach(function (e) {
+            if (member && member.checked) {
+                rows.forEach(function (e) {
+                    var c = Math.round(e.qty * e.price * 90 / 100);
+                    total += c;
+                    html += line(e.name + " — " + e.qty + "桶 / tube" + (e.qty === 1 ? '' : 's') + "（会员9折 Member 10% off）", c);
+                });
+            } else rows.forEach(function (e) {
                 var start = cursor, end = cursor + e.qty;
                 bands.forEach(function (b) {
                     var lo = Math.max(start, b[0]), hi = Math.min(end, b[1]);
@@ -446,6 +526,11 @@
             if (total < list) html += '<div class="tier-line tier-hot"><span>比原价省 You save</span><span>' + money(list - total) + '（原价 List ' + money(list) + '）</span></div>';
             result.innerHTML = warn + html;
             result.style.display = "";
+            // 方案A演示：付款区显示，PayPal 链接带上本次总价
+            payBox.style.display = "";
+            var amount = (total / 100).toFixed(2);
+            payPalLink.href = "https://paypal.me/" + PAYPAL_ME_USER + "/" + amount;
+            payPalLink.textContent = "PayPal 付款 " + money(total) + " · 刷卡或 PayPal 余额";
             // 第一次算出有效价格时，记一次使用（每个访客每次打开只记一次）
             if (!tracked && typeof ygTrack === "function") {
                 tracked = true;
@@ -453,7 +538,7 @@
                 ygTrack("calculator_use", { category_id: "shuttlecock", model: names, qty: totalTubes });
             }
         }
-        [model1, qty1, model2, qty2, model3, qty3].forEach(function (el) {
+        [model1, qty1, model2, qty2, model3, qty3, member].forEach(function (el) {
             el.addEventListener("change", calc);
             el.addEventListener("input", calc);
         });
@@ -475,8 +560,8 @@
     <p>需预订。<br>
     Pre-order is required;
     </p>
-    <p class="tier-hot">所有鞋9折<br>
-    All shoes 10% off</p>
+    <p class="tier-hot">会员所有鞋9折<br>
+    Members: all shoes 10% off</p>
 
     <h3>LiNing</h3>
     <div class="carousel-wrap" data-carousel>
