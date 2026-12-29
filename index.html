@@ -404,7 +404,7 @@
     <!-- ===== 阶梯价计算器：选型号、填桶数，自动算总价 ===== -->
     <div class="tier-calc" id="tierCalc">
         <h3 data-zh="阶梯价计算器" data-en="Tier Price Calculator">阶梯价计算器</h3>
-        <p class="tier-rule" data-zh="第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算。" data-en="First 3 tubes list price, tubes 4–10 at 5% off, tubes 11+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. Group orders save more.">第1–3桶原价，第4–10桶9.5折，第11桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算。</p>
+        <p class="tier-rule" data-zh="第1–3桶原价，第4–15桶9.5折，第16桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算，会员第一桶就9折。" data-en="First 3 tubes list price, tubes 4–15 at 5% off, tubes 16+ at 10% off. Discount applies only to tubes in each band. Max 3 models per mixed order. Group orders save more; members get 10% off from the first tube.">第1–3桶原价，第4–15桶9.5折，第16桶起9折。折扣只算该段内的桶。混搭限3款，总数进阶。拼单更划算，会员第一桶就9折。</p>
         <label class="tier-member"><input type="checkbox" id="tierMember"> <span data-zh="会员价（全场球9折）" data-en="Member price (10% off all shuttlecocks)">会员价（全场球9折）</span></label>
         <div class="tier-controls">
             <label><span class="tier-label-text" data-zh="型号 1" data-en="Model 1">型号 1</span>
@@ -537,7 +537,7 @@
             rows.forEach(function (e) { totalTubes += e.qty; list += e.qty * e.price; });
             if ((r2 && r2.missingQty) || (r3 && r3.missingQty)) warn = "<p>有型号没填桶数，只算了填了桶数的型号。<br>Some models have no quantity entered — only models with a quantity were calculated.</p>";
             var cursor = 0;
-            var bands = [[0, 3, 100, "原价 List price"], [3, 10, 95, "9.5折 5% off"], [10, Infinity, 90, "9折 10% off"]];
+            var bands = [[0, 3, 100, "原价 List price"], [3, 15, 95, "9.5折 5% off"], [15, Infinity, 90, "9折 10% off"]];
             if (member && member.checked) {
                 rows.forEach(function (e) {
                     var c = Math.round(e.qty * e.price * 90 / 100);
