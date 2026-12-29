@@ -362,8 +362,7 @@
         .hero .member-banner { margin: 0; }
         .nav { box-shadow: 0 4px 16px rgba(0,60,130,.18); }
         .nav a.active { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; }
-        h2 { border-top: none; position: relative; padding-bottom: 10px; }
-        h2::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 64px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #aa8a2e, #f6e27a); }
+        h2 { border-top: none; background: linear-gradient(180deg, #e8c95a 0%, #c9a227 60%, #a07d1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .shoe-track { padding: 14px 4px 16px; scroll-padding-left: 4px; }
         .shoe-card { border-radius: 16px; box-shadow: 0 4px 14px rgba(0,40,90,.13); transition: transform .25s ease, box-shadow .25s ease; transform: scale(.97); }
         .shoe-card.center { transform: scale(1.02); box-shadow: 0 10px 26px rgba(0,60,130,.28); }
@@ -374,7 +373,6 @@
         #lightbox .lb-close { position: absolute; top: 16px; right: 20px; color: #fff; font-size: 34px; background: none; border: none; cursor: pointer; }
         @media (prefers-color-scheme: dark) {
             body { background: #26313f; color: #eef3f9; }
-            h2 { color: #9cc8ff; }
             .nav { background: #314154; border-color: #46586e; }
             .shoe-card { background: #33445a; border-color: #46586e; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
             .shoe-tab { background: #33445a; border-color: #46586e; color: #9cc8ff; }
