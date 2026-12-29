@@ -340,44 +340,6 @@
             color: #d32f2f;
             font-weight: 700;
         }
-        /* ===== 方案A演示：付款区 ===== */
-        .tier-pay {
-            background: #fff;
-            border: 1px solid #d0e3ff;
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-top: 12px;
-        }
-        .tier-pay-title {
-            margin: 0 0 10px;
-            font-size: 15px;
-            font-weight: bold;
-            color: #333;
-            text-align: center;
-        }
-        .tier-pay-note {
-            font-weight: normal;
-            font-size: 13px;
-            color: #666;
-        }
-        .tier-pay-btn {
-            display: block;
-            text-align: center;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            text-decoration: none;
-            margin-bottom: 10px;
-        }
-        .tier-pay-btn.paypal { background: #ffc439; color: #003087; }
-        .tier-pay-btn.venmo { background: #008cff; color: #fff; }
-        .tier-pay-zelle {
-            margin: 0;
-            text-align: center;
-            font-size: 14px;
-            color: #333;
-        }
     </style>
 </head>
 <body>
@@ -458,13 +420,6 @@
             </label>
         </div>
         <div class="tier-result" id="tierResult"></div>
-        <!-- ===== 方案A演示：付款区（占位符，换成你自己的账号） ===== -->
-        <div class="tier-pay" id="tierPay" style="display: none;">
-            <p class="tier-pay-title"><span data-zh="付款" data-en="Pay">付款</span> <span class="tier-pay-note" data-zh="请备注型号和桶数" data-en="Please note model and quantity">请备注型号和桶数</span></p>
-            <a class="tier-pay-btn paypal" id="payPalLink" href="#" target="_blank" rel="noopener">PayPal 付款</a>
-            <a class="tier-pay-btn venmo" id="payVenmoLink" href="#" target="_blank" rel="noopener">Venmo 付款</a>
-            <p class="tier-pay-zelle" id="payZelleText">Zelle：你的邮箱或手机号</p>
-        </div>
     </div>
     <script>
     (function () {
@@ -478,16 +433,6 @@
         var qty3 = document.getElementById("tierQty3");
         var result = document.getElementById("tierResult");
         var member = document.getElementById("tierMember");
-        // ===== 方案A演示：收款账号（占位符，换成你自己的） =====
-        var PAYPAL_ME_USER = "YourName";   // PayPal.Me 用户名，如 DavidZhao
-        var VENMO_USER = "YourName";       // Venmo 用户名
-        var ZELLE_CONTACT = "你的邮箱或手机号"; // Zelle 收款邮箱或手机号
-        var payBox = document.getElementById("tierPay");
-        var payPalLink = document.getElementById("payPalLink");
-        var payVenmoLink = document.getElementById("payVenmoLink");
-        var payZelleText = document.getElementById("payZelleText");
-        if (payVenmoLink) payVenmoLink.href = "https://venmo.com/" + VENMO_USER;
-        if (payZelleText) payZelleText.textContent = "Zelle：" + ZELLE_CONTACT;
         var tracked = false;
         // 型号2、3的选项与型号1完全一致（按品牌名排），前面留一个“不混搭”；型号1开头的“请选择型号”不复制过去
         for (var i = 0; i < model1.options.length; i++) {
@@ -528,7 +473,6 @@
             if (!rows.length) {
                 result.innerHTML = "";
                 result.style.display = "none";
-                payBox.style.display = "none";
                 return;
             }
             // 贵的先算：按售价从高到低排，9折那档落在便宜的球上，你让得最少
@@ -562,11 +506,6 @@
             if (total < list) html += '<div class="tier-line tier-hot"><span>比原价省 You save</span><span>' + money(list - total) + '（原价 List ' + money(list) + '）</span></div>';
             result.innerHTML = warn + html;
             result.style.display = "";
-            // 方案A演示：付款区显示，PayPal 链接带上本次总价
-            payBox.style.display = "";
-            var amount = (total / 100).toFixed(2);
-            payPalLink.href = "https://paypal.me/" + PAYPAL_ME_USER + "/" + amount;
-            payPalLink.textContent = "PayPal 付款 " + money(total) + " · 刷卡或 PayPal 余额";
             // 第一次算出有效价格时，记一次使用（每个访客每次打开只记一次）
             if (!tracked && typeof ygTrack === "function") {
                 tracked = true;
