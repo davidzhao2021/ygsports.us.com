@@ -569,11 +569,12 @@
     })();
     </script>
     <h2 id="stringing" data-zh="拉线" data-en="Stringing">拉线</h2>
-    <p> • BG65($26)<br>
-        • BG65TI($27)<br>
-        • BG66U / BG80($28)<br>
-        • BG80P / EX63 / AB($30)</p>
-    <p data-zh="自备球线收费 18 美元。免费更换损坏的护线管。球拍可在 1-2 周内取回。" data-en="$18 if you provide your own string. Free replacement of damaged grommets. Racket ready for pickup in 1-2 weeks.">自备球线收费 18 美元。免费更换损坏的护线管。球拍可在 1-2 周内取回。</p>
+    <p>
+        • BG65 $26 <span class="shoe-member" data-zh="会员 $23.40" data-en="Member $23.40">会员 $23.40</span><br>
+        • BG65TI $27 <span class="shoe-member" data-zh="会员 $24.30" data-en="Member $24.30">会员 $24.30</span><br>
+        • BG66U / BG80 $28 <span class="shoe-member" data-zh="会员 $25.20" data-en="Member $25.20">会员 $25.20</span><br>
+        • BG80P / EX63 / AB $30 <span class="shoe-member" data-zh="会员 $27.00" data-en="Member $27.00">会员 $27.00</span></p>
+    <p data-zh="自备球线收费 18 美元（会员 $16.20）。免费更换损坏的护线管。球拍可在 1-2 周内取回。" data-en="$18 if you provide your own string (Member $16.20). Free replacement of damaged grommets. Racket ready for pickup in 1-2 weeks.">自备球线收费 18 美元（会员 $16.20）。免费更换损坏的护线管。球拍可在 1-2 周内取回。</p>
 
     <h2 id="rackets" data-zh="球拍" data-en="Rackets">球拍</h2>
     <p style="text-align: center;" data-zh="均为正品，假一赔十。" data-en="100% authentic, guaranteed.">均为正品，假一赔十。</p>
@@ -652,7 +653,7 @@
                     card.innerHTML =
                         '<img src="' + shoe.img + '" alt="' + shoe.name + '" loading="lazy">' +
                         '<div class="shoe-info">' +
-                        '<div class="shoe-name"><span data-zh="' + shoe.name + '" data-en="' + nameEn + '">' + shoe.name + '</span> <s>$' + shoe.price + '</s></div>' +
+                        '<div class="shoe-name"><span data-zh="' + shoe.name + '" data-en="' + nameEn + '">' + shoe.name + '</span> $' + shoe.price + '</div>' +
                         '<div class="shoe-member" data-zh="会员 ' + memberText + '" data-en="Member ' + memberText + '">会员 ' + memberText + '</div>' +
                         '</div>';
                     track.appendChild(card);
